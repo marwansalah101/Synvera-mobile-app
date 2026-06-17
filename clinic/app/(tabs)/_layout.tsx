@@ -1,58 +1,63 @@
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/constants/theme';
+import { useApp } from '@/context/AppContext';
+import { Role } from '@/constants/data';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+// Which tabs each role sees, per features.md.
+const tabsByRole: Record<Role, string[]> = {
+  manager: ['index', 'billing', 'settings'],
+  doctor: ['index', 'appointments', 'patients', 'settings'],
+  reception: ['appointments', 'patients', 'billing', 'settings'],
+};
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+type IconName = keyof typeof Ionicons.glyphMap;
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { role, t, font } = useApp();
+  const visible = tabsByRole[role];
+  const show = (name: string) => (visible.includes(name) ? undefined : null);
+
+  const icon =
+    (name: IconName, active: IconName) =>
+    ({ color, focused }: { color: string; focused: boolean }) =>
+      <Ionicons name={focused ? active : name} size={23} color={color} />;
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
+        headerShown: false,
+        tabBarActiveTintColor: colors.blue,
+        tabBarInactiveTintColor: colors.slate500,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          height: 64,
+          paddingTop: 8,
+          paddingBottom: 10,
+        },
+        tabBarLabelStyle: { fontFamily: font('medium'), fontSize: 11 },
       }}>
       <Tabs.Screen
         name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
+        options={{ href: show('index'), title: t('tabDashboard'), tabBarIcon: icon('grid-outline', 'grid') }}
       />
       <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-        }}
+        name="appointments"
+        options={{ href: show('appointments'), title: t('tabAppointments'), tabBarIcon: icon('calendar-outline', 'calendar') }}
+      />
+      <Tabs.Screen
+        name="patients"
+        options={{ href: show('patients'), title: t('tabPatients'), tabBarIcon: icon('people-outline', 'people') }}
+      />
+      <Tabs.Screen
+        name="billing"
+        options={{ href: show('billing'), title: t('tabBilling'), tabBarIcon: icon('wallet-outline', 'wallet') }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{ href: show('settings'), title: t('tabSettings'), tabBarIcon: icon('settings-outline', 'settings') }}
       />
     </Tabs>
   );

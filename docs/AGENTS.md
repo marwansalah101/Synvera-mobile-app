@@ -12,8 +12,20 @@ mobile app (Expo / React Native). Three roles: Manager/Owner, Doctor, Receptioni
 - Brand voice — `@docs/brand-voice.md`
   Read when: writing ANY user-facing copy, labels, errors, or WhatsApp messages.
 
+## Project structure
+clinic/                    # Expo Router mobile app — work happens here
+  app/                     # File-based routing (Expo Router)
+    (tabs)/                # Tab navigator group
+    _layout.tsx            # Root layout
+    modal.tsx              # Modal route
+    +not-found.tsx         # 404 fallback
+    +html.tsx              # Web export HTML shell
+  components/               # Shared UI components
+  constants/                 # Theme, colors, static values
+  assets/                    # Images, fonts
+docs/                       # Design system, brand voice (NOT inside clinic/)
+
 ## Stack
-- Web: React 18, Vite, Tailwind, React Router v6
 - Mobile: Expo (React Native)
 - Fonts: DM Sans (Latin), Noto Sans Arabic (Arabic)
 
@@ -46,6 +58,7 @@ Elevation: flat + hairline border by default; only the patient card lifts off th
 - Money, counts, and times use tabular figures.
 - Signature component: the navy Active Patient card with the red allergy strip —
   the single loudest element in the product. Everything else stays quiet.
+- No emojis at all throughout the project
 - User-facing copy follows brand-voice.md: no hype words ("seamless", "revolutionary"),
   no "oops"/emojis around data, no minimizing ("simply", "just"). Errors state cause
   + next step, never apologize, never blame the user.
