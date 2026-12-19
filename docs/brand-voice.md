@@ -1,6 +1,6 @@
-# Medaar — Brand Voice
+# Synvera — Brand Voice
 
-> The product is called **Medaar (مدار)**. This document governs how Medaar speaks — in the app, in WhatsApp messages, in onboarding, in error states, in marketing, and in support. If a sentence sounds like it could belong to any SaaS, it isn't Medaar yet.
+> The product is called **Synvera (سينفيرا)**. This document governs how Synvera speaks — in the app, in WhatsApp messages, in onboarding, in error states, in marketing, and in support. If a sentence sounds like it could belong to any SaaS, it isn't Synvera yet.
 
 ---
 
@@ -18,7 +18,7 @@ We are the quiet, competent system running underneath all three. We never compet
 
 ## Tone
 
-Medaar sounds like a **calm, capable colleague** — not a startup, not a hospital IT department, not a bank.
+Synvera sounds like a **calm, capable colleague** — not a startup, not a hospital IT department, not a bank.
 
 Four pillars, in priority order:
 
@@ -38,7 +38,7 @@ We don't shout, we don't hype, we don't use exclamation marks to manufacture exc
 
 ## Language rules
 
-**Arabic is the default, not the translation.** Medaar is Arabic-first. Arabic copy is written natively for an Egyptian reader — never translated word-for-word from English. Use clear, modern, professional Egyptian-leaning Arabic that a doctor and a receptionist both read comfortably. English is the secondary layer, written to the same standard, never as filler.
+**Arabic is the default, not the translation.** Synvera is Arabic-first. Arabic copy is written natively for an Egyptian reader — never translated word-for-word from English. Use clear, modern, professional Egyptian-leaning Arabic that a doctor and a receptionist both read comfortably. English is the secondary layer, written to the same standard, never as filler.
 
 **Write for the screen it lives on.**
 - *Buttons:* a verb, 1–3 words. "Send prescription," not "Click here to send the prescription."
@@ -79,7 +79,7 @@ We don't shout, we don't hype, we don't use exclamation marks to manufacture exc
 
 **Onboarding welcome**
 - ❌ "Welcome to the future of clinic management! Get ready to revolutionize your practice."
-- ✅ "Welcome to Medaar. Let's set up your clinic — it takes about five minutes."
+- ✅ "Welcome to Synvera. Let's set up your clinic — it takes about five minutes."
 
 **Allergy flag**
 - ❌ "Note: patient has reported certain sensitivities."
@@ -107,7 +107,7 @@ We don't shout, we don't hype, we don't use exclamation marks to manufacture exc
 
 **Risky claims — never make these:**
 - Any promise about **patient health outcomes** ("improves recovery," "better care," "healthier patients"). We organize a clinic; we do not treat patients. Stay on our side of that line.
-- Any **diagnostic or clinical recommendation** in our own voice. If an AI feature surfaces something (e.g. a drug-interaction note), it is presented as information for the doctor to judge — never as Medaar's instruction.
+- Any **diagnostic or clinical recommendation** in our own voice. If an AI feature surfaces something (e.g. a drug-interaction note), it is presented as information for the doctor to judge — never as Synvera's instruction.
 - Absolute guarantees on data ("never lose data," "100% secure," "guaranteed uptime"). We describe what we do — encrypted, backed up, synced — without promising the impossible.
 - **Naming competitors** in user-facing copy. We win by being better, not by mentioning them.
 - Anything that **frightens** the reader about their health or their data to drive action.

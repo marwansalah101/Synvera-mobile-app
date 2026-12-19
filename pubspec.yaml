@@ -1,0 +1,60 @@
+name: synvera_mobile
+description: "Synvera clinic management for staff"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cookie_jar: ^4.0.9
+  dio: ^5.11.1
+  file_picker: ^13.6.3
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+  go_router: ^18.2.1
+  image_picker: ^1.2.4
+  material_ui: ^1.14.0
+  pdf: ^3.13.1
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
+    # Font licences, shown on the licences page.
+    - assets/fonts/DMSans-OFL.txt
+    - assets/fonts/NotoSansArabic-OFL.txt
+    - assets/fonts/Phosphor-LICENSE.txt
+  fonts:
+    - family: DMSans
+      fonts:
+        - asset: assets/fonts/DMSans_400Regular.ttf
+        - asset: assets/fonts/DMSans_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/DMSans_600SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/DMSans_700Bold.ttf
+          weight: 700
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic_400Regular.ttf
+        - asset: assets/fonts/NotoSansArabic_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansArabic_600SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansArabic_700Bold.ttf
+          weight: 700
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/Phosphor.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor-Fill.ttf
