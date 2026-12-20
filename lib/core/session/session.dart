@@ -186,17 +186,19 @@ class SessionController extends Notifier<SessionState> {
         ?.rows('branches')
         .where((branch) => branch.str('id') == clinicId)
         .firstOrNull;
+    final secondaryRoles = {
+      for (final value in member.strings('secondaryRoles')) ?Role.parse(value),
+    };
 
     return SignedIn(Viewer(
       id: id,
       clinicId: clinicId,
       role: role,
-      secondaryRoles: {
-        for (final value in member.strings('secondaryRoles')) ?Role.parse(value),
-      },
+      secondaryRoles: secondaryRoles,
       permissions: resolvePermissions(
         role,
         member['permissionKeys'] is List ? member.strings('permissionKeys') : null,
+        secondaryRoles: secondaryRoles,
       ),
       name: me.str('name') ?? member.str('name'),
       nameAr: me.str('name_ar') ?? member.str('nameAr'),

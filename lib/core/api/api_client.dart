@@ -21,12 +21,14 @@ class ApiClient {
           connectTimeout: const Duration(seconds: 15),
           receiveTimeout: const Duration(seconds: 40),
           headers: {'Accept': 'application/json'},
+          // Native requests must never carry cookies through an unchecked redirect.
+          followRedirects: cookies == null,
           // Status codes are mapped to [ApiException] here, not by Dio.
           validateStatus: (_) => true,
         )) {
     if (adapter != null) _dio.httpClientAdapter = adapter;
     final jar = cookies;
-    if (jar != null) _dio.interceptors.add(CookieInterceptor(jar));
+    if (jar != null) _dio.interceptors.add(CookieInterceptor(jar, Uri.parse(baseUrl).origin));
   }
 
   /// Null in a browser, which keeps the cookies itself.

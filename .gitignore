@@ -23,6 +23,8 @@ coverage/
 *.keystore
 *.p8
 *.p12
+*.pfx
+*.pem
 *.key
 *.mobileprovision
 key.properties

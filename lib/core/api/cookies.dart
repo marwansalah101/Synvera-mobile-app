@@ -5,17 +5,32 @@ import '../storage.dart';
 
 /// Sends stored cookies and keeps the ones the server sets.
 class CookieInterceptor extends Interceptor {
-  CookieInterceptor(this.jar);
+  CookieInterceptor(this.jar, this.apiOrigin);
 
   final CookieJar jar;
+  final String apiOrigin;
 
   @override
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
-    final cookies = await jar.loadForRequest(options.uri);
-    if (cookies.isNotEmpty) {
-      options.headers['Cookie'] = [for (final c in cookies) '${c.name}=${c.value}'].join('; ');
+    final uri = options.uri;
+    // The native app sends credentials only to its configured HTTPS API.
+    if (uri.scheme != 'https' || uri.origin != apiOrigin) {
+      handler.reject(DioException(requestOptions: options, error: 'Invalid API origin'));
+      return;
     }
-    handler.next(options);
+    try {
+      final now = DateTime.now();
+      final cookies = await jar.loadForRequest(uri);
+      final valid = cookies.where((cookie) =>
+          (cookie.maxAge == null || cookie.maxAge! > 0) &&
+          (cookie.expires == null || cookie.expires!.isAfter(now)));
+      if (valid.isNotEmpty) {
+        options.headers['Cookie'] = [for (final c in valid) '${c.name}=${c.value}'].join('; ');
+      }
+      handler.next(options);
+    } on Object catch (error) {
+      handler.reject(DioException(requestOptions: options, error: error));
+    }
   }
 
   @override
@@ -24,13 +39,23 @@ class CookieInterceptor extends Interceptor {
     final cookies = <Cookie>[];
     for (final value in values) {
       try {
-        cookies.add(Cookie.fromSetCookieValue(value));
+        final cookie = Cookie.fromSetCookieValue(value);
+        final maxAge = cookie.maxAge;
+        if (maxAge != null && maxAge > 0) {
+          // Persist an absolute expiry so it can also be checked after a restart.
+          cookie.expires = DateTime.now().add(Duration(seconds: maxAge));
+        }
+        cookies.add(cookie);
       } on FormatException {
         // A cookie this client cannot read is never the session cookie.
       }
     }
-    if (cookies.isNotEmpty) await jar.saveFromResponse(response.requestOptions.uri, cookies);
-    handler.next(response);
+    try {
+      if (cookies.isNotEmpty) await jar.saveFromResponse(response.requestOptions.uri, cookies);
+      handler.next(response);
+    } on Object catch (error) {
+      handler.reject(DioException(requestOptions: response.requestOptions, error: error));
+    }
   }
 }
 

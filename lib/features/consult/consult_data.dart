@@ -133,9 +133,8 @@ class ConsultApi {
 
   /// Closes the visit and creates its invoice. Returns the invoice's id.
   ///
-  /// The server would bill the visit again if it were finished twice, which can
-  /// happen when a reply is lost or the web finished it first. So the patient's
-  /// invoices are checked before every attempt.
+  /// Check existing invoices before updating the clinical summary. The finish
+  /// operation also handles retries atomically on the server.
   Future<String?> finish(
     String visitId, {
     required String patientId,

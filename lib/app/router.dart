@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/i18n.dart';
 import '../core/icons.dart';
+import '../core/permissions.dart';
 import '../core/session/session.dart';
 import '../core/session/viewer.dart';
 import '../features/analytics/analytics_screen.dart';
@@ -52,6 +53,10 @@ String? redirectFor(SessionState session, String location) {
 String? _signedInRedirect(Viewer viewer, String location) {
   const outside = {'/', '/sign-in', '/forgot-password', '/halt'};
   if (outside.contains(location)) return '/home';
+  if (location.startsWith('/patient/') && location.endsWith('/edit') &&
+      !viewer.can(Permission.editPatients)) {
+    return '/home';
+  }
   final tab = AppTab.values.where((tab) => tab.path == location).firstOrNull;
   if (tab != null && !tabsFor(viewer).contains(tab)) return '/home';
   return null;

@@ -30,7 +30,11 @@ void main() {
         resolvePermissions(Role.doctor, ['view_patients', 'view_billing', 'fly']),
         {Permission.viewPatients, Permission.viewBilling},
       );
-      expect(resolvePermissions(Role.doctor, []), rolePermissions[Role.doctor]);
+      expect(resolvePermissions(Role.doctor, []), isEmpty);
+      expect(resolvePermissions(Role.receptionist, null, secondaryRoles: {Role.doctor}),
+          contains(Permission.editPatients));
+      expect(resolvePermissions(Role.doctor, null, secondaryRoles: {Role.manager}),
+          rolePermissions[Role.doctor]);
     });
 
     test('only a manager can manage staff, whatever the keys say', () {
@@ -116,6 +120,8 @@ void main() {
       expect(redirectFor(doctor, '/prescriptions'), isNull);
       expect(redirectFor(doctor, '/prescriptions/new'), isNull);
       expect(redirectFor(doctor, '/patient/p1'), isNull);
+      expect(redirectFor(doctor, '/patient/p1/edit'), isNull);
+      expect(redirectFor(SignedIn(viewerFor(Role.receptionist)), '/patient/p1/edit'), '/home');
     });
   });
 }

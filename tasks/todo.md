@@ -40,7 +40,9 @@ Staff only (owner, doctor, receptionist). Live Synvera API. No changes to the `c
 - [x] `flutter analyze` clean
 - [x] Unit tests and widget tests (ar/en, 360 and 430 px, no overflow)
 - [ ] Live check with a test clinic login (needs credentials in `.env`)
-- [ ] Debug APK on a device (needs the Android SDK)
+- [x] Build a debug APK with the standard Flutter command
+- [x] Open the debug APK on an Android emulator
+- [ ] Test authenticated clinical workflows on a device
 
 ## Review (2026-12-18)
 
@@ -54,14 +56,17 @@ Staff only (owner, doctor, receptionist). Live Synvera API. No changes to the `c
 
 ### Not checked yet
 - Signing in to the live API and the full walk-through (book, check in, consult, prescribe, invoice, collect, restock). Needs `SYNVERA_TEST_EMAIL` and `SYNVERA_TEST_PASSWORD` in `.env`.
-- Android and iOS. No Android SDK on this machine yet, and iOS needs a Mac. Phone behaviour (secure storage, file picker, camera, dialer, WhatsApp links) is untested.
+- Authenticated phone workflows (secure storage, file picker, camera, dialer, WhatsApp links) and the iOS build still need a test device and test clinic.
 
-### Backend findings (not changed, `clinic ERP` is read only)
-- `GET /api/visits/[id]` probably fails with a 500: it selects `price_snapshot`, but the column is `unit_price_snapshot`.
-- Finishing a visit twice can bill twice. The app checks for an existing invoice first.
-- On finish, the app writes diagnosis and complaint to the visit row. The web does not.
+### Backend coordination
+- Backend fixes and a database self-test are prepared in the separate `clinic ERP` repository. Verify the updated API against a test clinic after applying its migration and deploying the corresponding server route changes.
 - The API has no read route for working hours, fees, booking rules or WhatsApp settings. The app opens those on the web instead.
 - On a manual invoice, the visit fee is known only after saving.
+
+### Follow-up verification (2026-12-19)
+- Flutter analysis and all unit and widget tests passed.
+- Standard Android debug and browser builds passed. The debug APK opened the Arabic sign-in screen on an Android 35 emulator.
+- The isolated database self-test and the backend's Node test suite passed. Live clinic verification is pending.
 
 ### Left as they were
 - `docs/medaar-design-system.html` still uses the Medaar name. `docs/AGENTS.md` refers to it only as an older visual reference.

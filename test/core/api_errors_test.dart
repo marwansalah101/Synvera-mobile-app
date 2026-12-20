@@ -1,3 +1,4 @@
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:synvera_mobile/core/api/api_client.dart';
 import 'package:synvera_mobile/core/api/api_exception.dart';
@@ -35,6 +36,29 @@ void main() {
     api.clinicId = 'c1';
     await api.get('/api/patients', query: {'search': '', 'page': 2, 'status': null});
     expect(backend.sent.single.query, {'clinicId': 'c1', 'page': '2'});
+  });
+
+  test('native sessions send cookies only to their configured HTTPS origin', () async {
+    final jar = CookieJar();
+    final origin = Uri.parse('https://clinic.test');
+    await jar.saveFromResponse(origin, [Cookie('session', 'test-token')..secure = true]);
+    backend.routes['GET /api/patients'] = (_) => ok([]);
+    final native = ApiClient(baseUrl: origin.toString(), cookies: jar, adapter: backend);
+
+    await native.get('/api/patients');
+    expect(backend.sent.single.headers['Cookie'], 'session=test-token');
+    expect(backend.sent.single.followRedirects, isFalse);
+
+    await expectLater(native.get('http://clinic.test/api/patients'), throwsA(isA<ApiException>()));
+    await expectLater(native.get('https://other.test/api/patients'), throwsA(isA<ApiException>()));
+    expect(backend.sent, hasLength(1));
+  });
+
+  test('native sessions refuse a cleartext API before sending a password', () async {
+    final native = ApiClient(baseUrl: 'http://clinic.test', cookies: CookieJar(), adapter: backend);
+    await expectLater(native.post('/api/auth/sign-in', {'password': 'test-password'}),
+        throwsA(isA<ApiException>()));
+    expect(backend.sent, isEmpty);
   });
 
   test('401 ends the session', () async {

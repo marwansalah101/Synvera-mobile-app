@@ -63,9 +63,13 @@ const Map<Role, Set<Permission>> rolePermissions = {
 
 /// Custom keys replace the role's defaults. Managing staff always stays with a
 /// manager, whatever the keys say.
-Set<Permission> resolvePermissions(Role role, List<String>? customKeys) {
-  final granted = customKeys == null || customKeys.isEmpty
-      ? rolePermissions[role]!
+Set<Permission> resolvePermissions(Role role, List<String>? customKeys, {Set<Role> secondaryRoles = const {}}) {
+  final granted = customKeys == null
+      ? {
+          ...rolePermissions[role]!,
+          for (final secondary in secondaryRoles)
+            if (secondary != Role.manager) ...rolePermissions[secondary]!,
+        }
       : {
           for (final key in customKeys) ?Permission.fromKey(key),
         };

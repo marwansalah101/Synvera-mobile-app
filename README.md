@@ -34,6 +34,12 @@ The app signs in through the Synvera API and keeps the session cookies in the de
 flutter run --dart-define=API_BASE_URL=https://app.synvera.app   # the default
 ```
 
+Android release builds use the signing credentials in the ignored `android/key.properties` file
+(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Set these to the existing release or upload
+keystore before building a signed APK or app bundle. Without that file, release builds are unsigned.
+The iOS runner uses Keychain Sharing for the
+encrypted session storage.
+
 ### In a browser
 
 The API sends no cross-origin headers, so the web build is served from the same address as the API through a small local proxy:

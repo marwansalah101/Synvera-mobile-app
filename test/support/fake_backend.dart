@@ -4,7 +4,14 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 /// One request the app made.
-typedef SentRequest = ({String method, String path, Map<String, dynamic> query, Object? body});
+typedef SentRequest = ({
+  String method,
+  String path,
+  Map<String, dynamic> query,
+  Object? body,
+  Map<String, dynamic> headers,
+  bool followRedirects,
+});
 
 /// A reply: a status and a JSON body.
 typedef Reply = ({int status, Object? body, Map<String, String> headers});
@@ -41,6 +48,8 @@ class FakeBackend implements HttpClientAdapter {
       path: options.uri.path,
       query: options.uri.queryParameters,
       body: options.data,
+      headers: Map.of(options.headers),
+      followRedirects: options.followRedirects,
     );
     sent.add(request);
     final handler = _match(options.method, options.uri.path);
